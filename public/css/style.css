@@ -61,12 +61,6 @@ body {
   box-shadow: none;
 }
 
-@media (max-width: 768px) {
-  .navbar-nav {
-    padding-top: 1rem;
-  }
-}
-
 /* Search Bar Styles */
 .search-form {
   max-width: 400px;
@@ -141,22 +135,43 @@ body {
 
 #filters {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap; /* IMPORTANT: Wrap band kiya taaki ek line mein rahe */
   align-items: center;
+  overflow-x: auto; /* IMPORTANT: Horizontal scroll enable kiya */
+  width: 100%;
+  padding-bottom: 1rem; /* Thoda space neeche */
+
+  /* Scrollbar chupane ke liye (Clean look) */
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
+
+/* Chrome, Safari aur Opera ke liye scrollbar gayab karne ka code */
+#filters::-webkit-scrollbar {
+  display: none;
+}
+
 .filter {
   margin-top: 1rem;
   text-align: center;
-  margin-right: 1rem;
+  margin-right: 1.7rem; /* Thoda gap badhaya taaki ungli se scroll easy ho */
   opacity: 0.7;
   cursor: pointer;
-  transition: opacity 0.2s, border-bottom 0.2s; /* Transform hata diya taaki shaky na ho */
+  transition: opacity 0.2s, border-bottom 0.2s;
   min-width: 60px;
-  
-  /* IMPORTANT FIX: Pehle se transparent border de diya */
-  border-bottom: 2px solid transparent; 
-  /* padding-bottom: 0.01rem; Thoda space icons aur border ke beech */
+  border-bottom: 2px solid transparent;
+
+  /* IMPORTANT: Ye icon ko sikudne se rokega */
+  flex-shrink: 0;
 }
+
+/* Mobile devices (width 768px se kam) pe tax toggle mat dikhao */
+@media (max-width: 768px) {
+  .tax-toggle {
+    display: none;
+  }
+}
+
 .filter:hover {
   opacity: 1;
   /* transform: scale(1.05);  <-- Bhai isko hata de, ye bhi shaking create kar sakta hai text blur karke */
@@ -168,14 +183,148 @@ body {
 .tax-info {
   display: none;
 }
+
+/* Tax Toggle Button Container */
 .tax-toggle {
-  border: 1px solid black;
-  border-radius: 1rem;
+  border: 1px solid #ddd; /* Pehle 'black' tha, ab light gray */
+  border-radius: 12px; /* Thoda rounded corners */
   height: 3.25rem;
-  padding: 1rem;
-  margin-left: 2rem;
+  padding: 0.5rem 1rem; /* Padding adjust ki */
+  margin-left: auto; /* Right side push karne ke liye */
   display: flex;
   align-items: center;
+  background-color: #fff; /* White background taaki clean lage */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08); /* Halka sa shadow */
+  transition: all 0.3s ease; /* Hover effect ke liye smooth transition */
+  cursor: pointer;
+}
+
+/* Hover karne par thoda dark aur utha hua dikhega */
+.tax-toggle:hover {
+  border-color: #b0b0b0;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+}
+
+
+/* --- Mobile Search Styling --- */
+
+/* Input field thoda chota rakhenge taaki fit ho */
+.search-input-mobile {
+  border-radius: 50px !important;
+  padding: 0.5rem 2.5rem 0.5rem 1rem !important; /* Right padding kam ki */
+  border: 1px solid #ddd !important;
+  font-size: 0.85rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  width: 100%;
+}
+
+/* Button position adjust */
+.search-container {
+  position: relative;
+}
+
+.search-btn-mobile {
+  position: absolute;
+  right: 4px; /* Thoda edge ke paas */
+  top: 50%;
+  transform: translateY(-50%);
+  background: #ff385c;
+  border: none;
+  border-radius: 50%;
+  width: 28px; /* Chota button */
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+.search-btn-mobile i {
+  font-size: 0.75rem; /* Icon size chota */
+}
+
+/* Agar screen bohot choti hai (Galaxy Fold type), to text placeholder hata do */
+@media (max-width: 350px) {
+  .search-input-mobile::placeholder {
+    color: transparent;
+  }
+}
+/* --- iPhone SE & Mobile Fix (UPDATED) --- */
+
+/* 1. Container ko wrap hone do, taaki menu niche aa sake */
+.navbar .container-fluid {
+    flex-wrap: wrap !important; /* Pehle nowrap tha, ab wrap kar diya */
+}
+
+/* 2. Lekin Toggle hone wale menu ko force karo ki wo 100% width le aur niche aaye */
+.navbar-collapse {
+    flex-basis: 100%; /* Force new line */
+    flex-grow: 1;
+    text-align: center; /* Menu items center me ache lagenge mobile pe */
+}
+
+/* 3. Logo adjustment */
+.navbar-brand {
+    margin-right: 0.5rem !important;
+    font-size: 1.3rem;
+}
+
+/* 4. Mobile Search Bar adjustment */
+.search-form-mobile {
+    margin-left: 0.25rem !important;
+    margin-right: 0.25rem !important;
+    min-width: 0; /* Shrink hone ki permission */
+    flex-grow: 1; /* Jitni jagah mile lelo */
+}
+
+/* 5. Toggler adjustment */
+.navbar-toggler {
+    padding: 0.25rem 0.5rem !important;
+    margin-left: 0 !important;
+    border: none;
+}
+
+/* 6. Choti screen ke liye font adjustments */
+@media (max-width: 380px) {
+    .search-input-mobile {
+        font-size: 0.8rem;
+        padding: 0.4rem 2rem 0.4rem 0.8rem !important;
+    }
+    .search-btn-mobile {
+        width: 24px;
+        height: 24px;
+        right: 3px;
+    }
+    .search-btn-mobile i {
+        font-size: 0.7rem;
+    }
+}
+
+/* Switch aur Label ka gap aur style */
+.form-check-reverse {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Switch aur Text ke beech gap */
+}
+
+.form-check-label {
+  font-size: 0.85rem; /* Font size thoda chota, professional look */
+  font-weight: 600;
+  color: #222;
+  cursor: pointer;
+  white-space: nowrap; /* Text tootna nahi chahiye */
+}
+
+/* Switch ka colour change (Blue ki jagah Airbnb Red) */
+.form-check-input:checked {
+  background-color: #fe424d !important;
+  border-color: #fe424d !important;
+}
+
+.form-check-input:focus {
+  box-shadow: none !important; /* Click karne pe jo blue outline aati hai wo hatayi */
 }
 
 .fa-compass {

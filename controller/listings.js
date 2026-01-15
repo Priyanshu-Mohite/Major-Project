@@ -138,3 +138,35 @@ module.exports.destroyListing = async (req, res) => {
   req.flash("success", "Listing Deleted");
   res.redirect("/listings");
 };
+
+
+module.exports.searchListing = async (req, res) => {
+    // 1. Frontend se query nikalo (name="q" tha na form mein)
+    let { q } = req.query; 
+
+    // 2. Agar koi khali search button daba de
+    if (!q || q.trim() === "") {
+        req.flash("error", "Search query cannot be empty!");
+        return res.redirect("/listings");
+    }
+
+    // 3. Database mein dhoondo (Case Insensitive Search)
+    // $regex ka matlab pattern matching
+    // $options: "i" ka matlab 'Goa' aur 'goa' same hai
+    let allListings = await Listing.find({
+        $or: [
+            { title: { $regex: q, $options: "i" } },
+            { location: { $regex: q, $options: "i" } },
+            { country: { $regex: q, $options: "i" } }
+        ]
+    });
+
+    // 4. Agar koi result na mile
+    if (allListings.length === 0) {
+        req.flash("error", "No listings found for '" + q + "'");
+        return res.redirect("/listings");
+    }
+
+    // 5. Result mil gaya toh index page par dikha do
+    res.render("listings/index.ejs", { allListings });
+};
