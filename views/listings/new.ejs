@@ -59,6 +59,25 @@
       </div>
 
       <div class="col-md-4">
+        <label for="category" class="form-label">Category</label>
+        <select name="listing[category]" id="category" class="form-select" required>
+          <option value="" selected disabled>Select Category</option>
+          <option value="Trending">Trending</option>
+          <option value="Rooms">Rooms</option>
+          <option value="Iconic Cities">Iconic Cities</option>
+          <option value="Mountains">Mountains</option>
+          <option value="Castles">Castles</option>
+          <option value="Amazing Pools">Amazing Pools</option>
+          <option value="Camping">Camping</option>
+          <option value="Farms">Farms</option>
+          <option value="Arctic">Arctic</option>
+          <option value="Domes">Domes</option>
+          <option value="Boats">Boats</option>
+        </select>
+        <div class="invalid-feedback">Please select a category.</div>
+      </div>
+
+      <div class="col-md-4">
         <label for="price" class="form-label">Price</label>
         <input
           id="price"
@@ -71,7 +90,7 @@
         <div class="invalid-feedback">Please enter a valid price.</div>
       </div>
 
-      <div class="col-md-8">
+      <div class="col-md-4">
         <label for="country" class="form-label">Country</label>
         <input
           id="country"

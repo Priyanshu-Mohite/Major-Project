@@ -35,20 +35,37 @@
       <div class="col-12 mb-2">
         <label class="form-label">Current Image</label>
         <div class="mt-2">
-          <img src="<%= originalImageUrl %>" alt="listing image" class="img-fluid rounded" style="max-width: 100%; height: auto; max-height: 400px;" />
+          <img
+            src="<%= originalImageUrl %>"
+            alt="listing image"
+            class="img-fluid rounded"
+            style="max-width: 100%; height: auto; max-height: 400px"
+          />
         </div>
       </div>
 
       <div class="col-12 mb-2">
         <label for="image" class="form-label">Upload New Image</label>
-        <input
-          name="listing[image]"
-          type="file"
-          class="form-control"
-        />
+        <input name="listing[image]" type="file" class="form-control" />
       </div>
 
-      <div class="col-md-4 mb-2">
+      <div class="col-md-4 mb-3">
+        <label for="category" class="form-label">Category</label>
+        <select name="listing[category]" id="category" class="form-select" required>
+          <% 
+            let categories = ["Trending", "Rooms", "Iconic Cities", "Mountains", "Castles", "Amazing Pools", "Camping", "Farms", "Arctic", "Domes", "Boats"];
+          %>
+          <% for(let category of categories) { %>
+            <option value="<%= category %>" 
+              <%= listing.category === category ? 'selected' : '' %> >
+              <%= category %>
+            </option>
+          <% } %>
+        </select>
+        <div class="invalid-feedback">Please select a category.</div>
+      </div>
+
+      <div class="col-md-4 mb-3">
         <label class="form-label">Price</label>
         <input
           name="listing[price]"
@@ -60,7 +77,7 @@
         <div class="invalid-feedback">Please enter a valid price.</div>
       </div>
 
-      <div class="col-md-8 mb-2">
+      <div class="col-md-4 mb-3">
         <label class="form-label">Country</label>
         <input
           name="listing[country]"
@@ -92,4 +109,3 @@
     </form>
   </div>
 </div>
-

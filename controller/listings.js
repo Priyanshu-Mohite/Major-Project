@@ -7,8 +7,30 @@ const options = {
 };
 const geocoder = NodeGeocoder(options);
 
+// module.exports.index = async (req, res) => {
+//   const allListings = await Listing.find({});
+//   res.render("listings/index.ejs", { allListings });
+// };
+
 module.exports.index = async (req, res) => {
-  const allListings = await Listing.find({});
+  const { category } = req.query; // URL se category nikali (?category=Mountains)
+
+  let allListings;
+
+  if (category) {
+    // Agar category hai toh filter karo
+    allListings = await Listing.find({ category: category });
+  } else {
+    // Agar category nahi hai toh saare listings dikhao
+    allListings = await Listing.find({});
+  }
+
+  // Optional: Agar filter karne ke baad kuch na mile
+  if (category && allListings.length === 0) {
+    req.flash("error", `No listings found for ${category}`);
+    return res.redirect("/listings");
+  }
+
   res.render("listings/index.ejs", { allListings });
 };
 
